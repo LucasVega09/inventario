@@ -1,0 +1,7 @@
+#instalar todo rapido: python -m pip install -r requirements.txt
+fastapi
+uvicorn[standard]
+sqlalchemy
+pymysql
+cryptography
+python-dotenv
