@@ -1,8 +1,6 @@
-
 CREATE TABLE categories (
     category_id INT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(50) NOT NULL,
-    UNIQUE(name)
+    name VARCHAR(50) NOT NULL UNIQUE
 );
 
 CREATE TABLE products (
@@ -13,4 +11,3 @@ CREATE TABLE products (
     category_id INT NOT NULL,
     FOREIGN KEY (category_id) REFERENCES categories(category_id)
 );
-
