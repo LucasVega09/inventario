@@ -1,11 +1,13 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Depends
 from sqlalchemy import text
 from database import engine
-from routers import categories, products
+from routers import categories, products, auth
+from security import get_current_user
 
 app = FastAPI(title="Inventario")
-app.include_router(categories.router)
-app.include_router(products.router)
+app.include_router(auth.router)  # público: registro y login
+app.include_router(categories.router, dependencies=[Depends(get_current_user)])
+app.include_router(products.router, dependencies=[Depends(get_current_user)])
 
 @app.get("/")
 def root():
